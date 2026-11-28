@@ -30,7 +30,8 @@ Error QtiHidlComposerHalExtension::qtiSetDisplayElapseTime(Display display, uint
 
 Error QtiHidlComposerHalExtension::qtiSetLayerType(Display display, V2_1_Layer layer,
                                                    uint32_t type) {
-    if (mQtiHidlComposer->mClient_2_4) {
+    // SET_LAYER_TYPE is an IQtiComposerClient command: only QTI composers (3.1 client) parse it.
+    if (mClient_3_1) {
         mQtiHidlComposer->mWriter.selectDisplay(display);
         mQtiHidlComposer->mWriter.selectLayer(layer);
         mQtiHidlComposer->mWriter.qtiSetLayerType(type);
